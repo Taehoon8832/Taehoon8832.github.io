@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="델타 입시자료실 — 수시·정시 입시 자료, 모집요강, 경쟁률, 면접·논술 자료를 한곳에서">
+  <meta name="theme-color" content="#070b14">
+  <title>델타 입시자료실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="ambient__mesh"></div>
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+    <div class="ambient__grid"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4L44 40H4L24 4Z" stroke="url(#deltaStroke)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 14L34 34H14L24 14Z" fill="url(#deltaFill)" opacity="0.55"/>
+            <defs>
+              <linearGradient id="deltaStroke" x1="4" y1="4" x2="44" y2="40">
+                <stop stop-color="#67e8f9"/>
+                <stop offset="0.5" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+              <linearGradient id="deltaFill" x1="14" y1="14" x2="34" y2="34">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">델타 입시자료실</span>
+          <span class="brand__sub">Delta Admission Archive</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="주요 메뉴">
+        <a href="#categories">자료실</a>
+        <a href="#timeline">일정</a>
+        <a href="#updates">최신</a>
+        <a href="#about">소개</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <span class="live-badge">
+          <span class="live-badge__dot"></span>
+          <span class="live-badge__label">LIVE</span>
+          <span class="live-badge__count" id="liveCount">—</span>
+        </span>
+        <button type="button" class="btn btn--ghost" id="themePulseBtn" aria-label="앰비언트 효과 전환">FX</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="chip">2027 · 2028 학년도</span>
+            <span class="chip chip--accent">Premium Archive</span>
+          </p>
+
+          <h1 class="hero__title">
+            <span class="hero__title-line">델타</span>
+            <span class="hero__title-line hero__title-line--gradient">입시자료실</span>
+          </h1>
+
+          <p class="hero__desc">
+            모집요강, 입시결과, 면접·논술, 대학별 브리핑까지 —
+            <strong>한 화면</strong>에서 탐색하는 차세대 입시 자료 허브.
+          </p>
+
+          <div class="hero__search">
+            <label class="search" for="globalSearch">
+              <svg class="search__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input id="globalSearch" type="search" placeholder="대학명, 전형, 키워드 검색…" autocomplete="off" spellcheck="false">
+              <kbd class="search__kbd">⌘K</kbd>
+            </label>
+            <div class="search__suggestions" id="searchSuggestions" hidden></div>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat-card">
+              <span class="stat-card__value" data-count="128">0</span>
+              <span class="stat-card__label">등록 자료</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value" data-count="42">0</span>
+              <span class="stat-card__label">대학·기관</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value" data-count="16">0</span>
+              <span class="stat-card__label">카테고리</span>
+            </div>
+            <div class="stat-card stat-card--pulse">
+              <span class="stat-card__value" id="todayUpdates">+3</span>
+              <span class="stat-card__label">오늘 업데이트</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="delta-stack">
+            <div class="delta-stack__layer delta-stack__layer--back"></div>
+            <div class="delta-stack__layer delta-stack__layer--mid"></div>
+            <div class="delta-stack__layer delta-stack__layer--front">
+              <div class="delta-stack__core">
+                <span>Δ</span>
+              </div>
+            </div>
+            <div class="delta-stack__ring"></div>
+          </div>
+          <div class="hero__orbit-tags">
+            <span>모집요강</span>
+            <span>경쟁률</span>
+            <span>면접</span>
+            <span>논술</span>
+            <span>정시</span>
+            <span>수시</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="section__head">
+          <div>
+            <p class="section__eyebrow">Archive Grid</p>
+            <h2 class="section__title">자료 카테고리</h2>
+          </div>
+          <p class="section__hint">호버하면 입체 카드가 살아납니다</p>
+        </div>
+
+        <div class="bento" id="categoryGrid">
+          <article class="bento__card bento__card--wide" data-category="모집요강" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">01</div>
+            <h3>모집요강 · 요강 PDF</h3>
+            <p>수시·정시 모집요강, 학과별 세부 전형, 지원 자격·서류 안내.</p>
+            <span class="bento__meta">48건 · PDF · HWP</span>
+          </article>
+
+          <article class="bento__card" data-category="입시결과" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">02</div>
+            <h3>입시결과 · 경쟁률</h3>
+            <p>전년도 합격선, 경쟁률, 충원·등록 현황.</p>
+            <span class="bento__meta">32건</span>
+          </article>
+
+          <article class="bento__card" data-category="면접" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">03</div>
+            <h3>면접 · PT 자료</h3>
+            <p>면접 유형, 기출·모의 질문, 평가 포인트.</p>
+            <span class="bento__meta">21건</span>
+          </article>
+
+          <article class="bento__card" data-category="논술" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">04</div>
+            <h3>논술 · 제시문</h3>
+            <p>논술 기출, 채점 기준, 모범답안·해설.</p>
+            <span class="bento__meta">18건</span>
+          </article>
+
+          <article class="bento__card bento__card--tall" data-category="대학별" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">05</div>
+            <h3>대학별 브리핑</h3>
+            <p>학교별 입시 특성, 학과 트렌드, 컨설팅 노트.</p>
+            <span class="bento__meta">27건 · 주간 업데이트</span>
+          </article>
+
+          <article class="bento__card" data-category="일정" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">06</div>
+            <h3>전형 일정</h3>
+            <p>원서 접수, 면접·고사, 발표·등록 타임라인.</p>
+            <span class="bento__meta">실시간</span>
+          </article>
+
+          <article class="bento__card bento__card--accent" data-category="AI" tabindex="0">
+            <div class="bento__shine"></div>
+            <div class="bento__icon">AI</div>
+            <h3>AI 입시 인사이트</h3>
+            <p>자료 요약, 전형 비교, 맞춤 탐색 — 곧 공개.</p>
+            <span class="bento__meta">Coming Soon</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--split" id="timeline">
+        <div class="panel panel--glass">
+          <p class="section__eyebrow">Timeline</p>
+          <h2 class="section__title">핵심 입시 일정</h2>
+          <ol class="timeline">
+            <li class="timeline__item timeline__item--active">
+              <time datetime="2026-09">2026.09</time>
+              <div>
+                <strong>수시 원서 접수</strong>
+                <span>9월 중순 — 대학별 면접·실기 고사</span>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <time datetime="2026-11">2026.11</time>
+              <div>
+                <strong>수능 · 논술 고사</strong>
+                <span>11.19 수능 · 대학별 논술 일정</span>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <time datetime="2026-12">2026.12</time>
+              <div>
+                <strong>수시 합격 발표</strong>
+                <span>12월 중순 — 등록·충원</span>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <time datetime="2027-01">2027.01</time>
+              <div>
+                <strong>정시 원서 · 합격</strong>
+                <span>1월 정시 접수 · 2월 발표</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel panel--glass" id="updates">
+          <div class="panel__head">
+            <div>
+              <p class="section__eyebrow">Latest</p>
+              <h2 class="section__title">최신 업데이트</h2>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="refreshFeed">새로고침</button>
+          </div>
+          <ul class="feed" id="updateFeed">
+            <li class="feed__item">
+              <span class="feed__tag">모집요강</span>
+              <div>
+                <strong>2027학년도 수시 모집요강 — 주요 15개교</strong>
+                <time datetime="2026-05-30">2026.05.30</time>
+              </div>
+            </li>
+            <li class="feed__item">
+              <span class="feed__tag feed__tag--violet">경쟁률</span>
+              <div>
+                <strong>2026학년도 정시 최종 경쟁률 총정리</strong>
+                <time datetime="2026-05-28">2026.05.28</time>
+              </div>
+            </li>
+            <li class="feed__item">
+              <span class="feed__tag feed__tag--cyan">면접</span>
+              <div>
+                <strong>학생부종합 면접 유형별 대비 체크리스트</strong>
+                <time datetime="2026-05-25">2026.05.25</time>
+              </div>
+            </li>
+            <li class="feed__item">
+              <span class="feed__tag feed__tag--rose">논술</span>
+              <div>
+                <strong>2026 논술 기출 분석 — 인문·자연 계열</strong>
+                <time datetime="2026-05-22">2026.05.22</time>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--cta" id="about">
+        <div class="cta">
+          <div class="cta__glow"></div>
+          <p class="section__eyebrow">Delta Archive</p>
+          <h2 class="cta__title">입시 자료, 이제 한 곳에서.</h2>
+          <p class="cta__desc">GitHub Pages 기반으로 언제 어디서나 접속 가능한 델타 입시자료실입니다. 자료 링크와 카테고리는 운영에 맞게 확장할 수 있습니다.</p>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="#categories">자료 탐색 시작</a>
+            <a class="btn btn--ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 델타 입시자료실 · GitHub Pages</p>
+      <p class="footer__note">Designed for immersive admission research</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
